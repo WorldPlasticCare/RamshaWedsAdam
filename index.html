@@ -1,0 +1,1056 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nikaah Invitation — Ramsha &amp; Adam</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+  <link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Amiri:ital,wght@0,400;0,700;1,400&amp;family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&amp;family=Great+Vibes&amp;family=Inter:wght@300;400;500;600&amp;display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            ivory: '#FBF6F0',
+            blush: '#F3E3DC',
+            rose: '#9B6B62',
+            roseDark: '#6B423B',
+            brass: '#B58E52',
+            brassLight: '#D8BC88',
+            ink: '#4A3733'
+          },
+          fontFamily: {
+            script: ['"Alex Brush"', '"Great Vibes"', 'cursive'],
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            arabic: ['"Amiri"', 'serif'],
+            sans: ['"Inter"', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    html { scroll-behavior: smooth; }
+    body {
+      background-color: #FBF6F0;
+      color: #4A3733;
+      overflow-x: hidden;
+      font-family: 'Inter', sans-serif;
+    }
+
+    .damask-bg {
+      background-color: #FBF6F0;
+      background-image:
+        radial-gradient(rgba(181, 142, 82, 0.11) 1px, transparent 1px),
+        radial-gradient(rgba(155, 107, 98, 0.06) 1px, transparent 1px),
+        repeating-linear-gradient(45deg, rgba(181, 142, 82, 0.018) 0px, rgba(181, 142, 82, 0.018) 1px, transparent 1px, transparent 7px);
+      background-size: 40px 40px, 40px 40px, 14px 14px;
+      background-position: 0 0, 20px 20px, 0 0;
+    }
+
+    .shimmer-brass {
+      background: linear-gradient(120deg, #8F5E55 0%, #B58E52 35%, #DFC28E 50%, #9E7342 68%, #8F5E55 100%);
+      background-size: 220% auto;
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: brassShimmer 7s linear infinite;
+      display: inline-block;
+      line-height: 1.55;
+      padding-top: 0.28em;
+      padding-bottom: 0.22em;
+      padding-left: 0.15em;
+      padding-right: 0.18em;
+    }
+
+    .footer-halo {
+      text-shadow: 0 0 28px rgba(251, 246, 240, 0.98), 0 2px 14px rgba(251, 246, 240, 0.92);
+    }
+
+    .script-cap {
+      font-family: 'Alex Brush', 'Great Vibes', cursive !important;
+      font-weight: 400;
+      letter-spacing: 0.01em;
+    }
+
+    @keyframes brassShimmer {
+      to { background-position: 220% center; }
+    }
+
+    .seal-spin {
+      animation: slowSpin 38s linear infinite;
+      transform-origin: center;
+    }
+    @keyframes slowSpin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    /* Slow counter-clockwise geometric rosette behind couple names */
+    .name-rosette-spin {
+      animation: nameRosetteSpin 52s linear infinite;
+      transform-origin: center;
+    }
+    @keyframes nameRosetteSpin {
+      from { transform: translate(-50%, -50%) rotate(0deg); }
+      to { transform: translate(-50%, -50%) rotate(-360deg); }
+    }
+
+    .lantern-sway {
+      transform-origin: top center;
+      animation: sway 5.5s ease-in-out infinite;
+    }
+    .lantern-sway-delay {
+      transform-origin: top center;
+      animation: sway 6.4s ease-in-out infinite reverse;
+    }
+    @keyframes sway {
+      0%, 100% { transform: rotate(-3deg); }
+      50% { transform: rotate(3deg); }
+    }
+
+    .lantern-glow {
+      background: radial-gradient(circle, rgba(223, 194, 142, 0.42) 0%, rgba(181, 142, 82, 0) 72%);
+    }
+
+    html:has(#door-overlay:not(.doors-open)) { overflow: hidden; }
+    #door-overlay { perspective: 1400px; }
+    .door-panel {
+      transition: transform 1.35s cubic-bezier(0.77, 0, 0.175, 1);
+      transform-style: preserve-3d;
+    }
+    .doors-open .door-left {
+      transform: translateX(-102%) rotateY(22deg);
+      transform-origin: left center;
+    }
+    .doors-open .door-right {
+      transform: translateX(102%) rotateY(-22deg);
+      transform-origin: right center;
+    }
+    .doors-open .door-seam { opacity: 0; }
+    .doors-open .door-center-piece {
+      opacity: 0;
+      transform: translate(-50%, -50%) scale(0.84);
+      pointer-events: none;
+    }
+    .door-center-piece, .door-seam {
+      transition: opacity 0.65s ease, transform 0.75s ease;
+    }
+
+    .jali-pattern {
+      background-image:
+        radial-gradient(circle at center, transparent 4px, rgba(181, 142, 82, 0.16) 4.5px, rgba(181, 142, 82, 0.16) 5.5px, transparent 6px),
+        repeating-linear-gradient(60deg, rgba(181, 142, 82, 0.12) 0 1px, transparent 1px 18px),
+        repeating-linear-gradient(-60deg, rgba(181, 142, 82, 0.12) 0 1px, transparent 1px 18px);
+      background-size: 36px 36px, 18px 18px, 18px 18px;
+    }
+
+    .royal-banner-glow {
+      background:
+        radial-gradient(circle at 20% 20%, rgba(223, 194, 142, 0.25) 0%, transparent 45%),
+        radial-gradient(circle at 80% 80%, rgba(243, 227, 220, 0.18) 0%, transparent 50%),
+        linear-gradient(135deg, #4B2A25 0%, #7C4B43 45%, #5A332D 100%);
+    }
+
+    .mughal-arch {
+      border-top-left-radius: 999px;
+      border-top-right-radius: 999px;
+      border-bottom-left-radius: 1.5rem;
+      border-bottom-right-radius: 1.5rem;
+    }
+    .surah-arch {
+      border-top-left-radius: 52% 44%;
+      border-top-right-radius: 52% 44%;
+      border-bottom-left-radius: 1.5rem;
+      border-bottom-right-radius: 1.5rem;
+    }
+
+    .royal-scroll-body {
+      display: grid;
+      grid-template-rows: 0fr;
+      visibility: hidden;
+      overflow: hidden;
+      transition: grid-template-rows 1s cubic-bezier(0.65, 0, 0.35, 1), visibility 0s linear 1s;
+    }
+    .royal-scroll-body.open {
+      grid-template-rows: 1fr;
+      visibility: visible;
+      transition-delay: 0s;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .royal-scroll-body, .royal-scroll-body.open { transition: none; }
+      .shimmer-brass, .seal-spin, .name-rosette-spin, .lantern-sway, .lantern-sway-delay { animation: none; }
+    }
+
+    .name-spotlight {
+      background: radial-gradient(ellipse at center, rgba(243, 227, 220, 0.82) 0%, rgba(251, 246, 240, 0) 70%);
+    }
+
+    .floral-wash {
+      background-image:
+        radial-gradient(circle at 12% 18%, rgba(232, 199, 190, 0.36) 0%, transparent 42%),
+        radial-gradient(circle at 88% 82%, rgba(216, 188, 136, 0.24) 0%, transparent 45%);
+    }
+
+    #scroll-progress {
+      background: linear-gradient(90deg, #9B6B62, #B58E52, #DFC28E, #B58E52);
+    }
+
+    .fade-up {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.75s ease, transform 0.75s ease;
+    }
+    .fade-up.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media print {
+      #door-overlay, #scroll-progress, #petals-canvas {
+        display: none !important;
+      }
+      body { background: #FBF6F0; }
+    }
+
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: #FBF6F0; }
+    ::-webkit-scrollbar-thumb { background: rgba(181, 142, 82, 0.45); border-radius: 999px; }
+  </style>
+</head>
+<body class="damask-bg antialiased selection:bg-blush selection:text-roseDark">
+
+  <div id="scroll-progress" class="fixed top-0 left-0 h-[3px] w-0 z-50 transition-all duration-100"></div>
+  <canvas id="petals-canvas" class="fixed inset-0 pointer-events-none z-10"></canvas>
+
+  <audio id="bg-music" loop preload="auto" playsinline>
+    <source src="The Nutcracker, Op. 71, Act II No. 14a, Pas de deux. Andante maestoso.mp3" type="audio/mpeg">
+    <source src="assets/pas-de-deux.mp3" type="audio/mpeg">
+    <source src="https://archive.org/download/TchaikovskyTheNutcrackerOp.71/14a.PasDeDeux.mp3" type="audio/mpeg">
+  </audio>
+  <button id="music-toggle-btn" type="button" aria-label="Toggle music" class="hidden fixed bottom-4 right-4 z-40 items-center gap-2 px-3.5 py-2 rounded-full bg-ivory/95 border border-brass/60 text-roseDark text-[10px] uppercase tracking-[0.2em] font-medium shadow-lg hover:bg-blush transition focus:outline-none focus-visible:ring-2 focus-visible:ring-brass">
+    <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5H4z"></path>
+      <path id="music-waves" d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"></path>
+    </svg>
+    <span id="music-toggle-label">Mute</span>
+  </button>
+
+  <!-- Double-Door Botanical Entrance Overlay -->
+  <div id="door-overlay" class="fixed inset-0 z-50 flex overflow-hidden">
+    <div class="door-seam pointer-events-none absolute inset-y-0 left-1/2 -translate-x-1/2 w-28 bg-gradient-to-r from-transparent via-[#F5E4C8]/45 to-transparent z-10"></div>
+
+    <div class="door-panel door-left relative w-1/2 h-full bg-gradient-to-br from-[#F7EAE4] via-[#FBF6F0] to-[#EED9D0] border-r border-brass/60 shadow-2xl overflow-hidden">
+      <div class="jali-pattern absolute inset-6 opacity-75 pointer-events-none"></div>
+      <div class="absolute inset-4 border border-brass/35 rounded-sm pointer-events-none"></div>
+      <svg class="pointer-events-none absolute -top-2 -left-2 w-36 h-36 sm:w-48 sm:h-48 text-rose/65 opacity-80" viewBox="0 0 180 180" fill="none" aria-hidden="true">
+        <path d="M8 140C36 86 78 46 146 14" stroke="#9C7B47" stroke-width="1.6" stroke-linecap="round"/>
+        <ellipse cx="52" cy="76" rx="20" ry="9" transform="rotate(-38 52 76)" fill="#889D7A" fill-opacity="0.72"/>
+        <ellipse cx="96" cy="40" rx="18" ry="8" transform="rotate(-22 96 40)" fill="#6F8463" fill-opacity="0.7"/>
+        <circle cx="34" cy="112" r="15" fill="#E8C3B9" stroke="#9B6B62" stroke-width="1.2"/>
+        <circle cx="34" cy="112" r="5" fill="#D8BC88"/>
+        <circle cx="76" cy="58" r="12" fill="#F3E3DC" stroke="#9B6B62" stroke-width="1.1"/>
+        <circle cx="76" cy="58" r="4" fill="#B58E52"/>
+      </svg>
+      <svg class="pointer-events-none absolute -bottom-3 -left-2 w-40 h-40 sm:w-52 sm:h-52 text-rose/65 opacity-80" viewBox="0 0 180 180" fill="none" aria-hidden="true">
+        <path d="M10 38C40 94 84 134 150 166" stroke="#9C7B47" stroke-width="1.6" stroke-linecap="round"/>
+        <ellipse cx="58" cy="108" rx="22" ry="9" transform="rotate(36 58 108)" fill="#889D7A" fill-opacity="0.72"/>
+        <circle cx="42" cy="72" r="14" fill="#E8C3B9" stroke="#9B6B62" stroke-width="1.2"/>
+        <circle cx="42" cy="72" r="4.5" fill="#D8BC88"/>
+        <circle cx="92" cy="134" r="13" fill="#F7E7E1" stroke="#9B6B62" stroke-width="1.1"/>
+        <circle cx="92" cy="134" r="4" fill="#B58E52"/>
+      </svg>
+      <div class="pointer-events-none absolute inset-y-16 right-1.5 w-[1px] bg-brass/40"></div>
+      <div class="pointer-events-none absolute top-28 right-0.5 w-2.5 h-2.5 rounded-full bg-brassLight border border-brass/80 shadow"></div>
+      <div class="pointer-events-none absolute bottom-28 right-0.5 w-2.5 h-2.5 rounded-full bg-brassLight border border-brass/80 shadow"></div>
+    </div>
+
+    <div class="door-panel door-right relative w-1/2 h-full bg-gradient-to-bl from-[#F7EAE4] via-[#FBF6F0] to-[#EED9D0] border-l border-brass/60 shadow-2xl overflow-hidden">
+      <div class="jali-pattern absolute inset-6 opacity-75 pointer-events-none"></div>
+      <div class="absolute inset-4 border border-brass/35 rounded-sm pointer-events-none"></div>
+      <svg class="pointer-events-none absolute -top-2 -right-2 w-36 h-36 sm:w-48 sm:h-48 text-rose/65 opacity-80 -scale-x-100" viewBox="0 0 180 180" fill="none" aria-hidden="true">
+        <path d="M8 140C36 86 78 46 146 14" stroke="#9C7B47" stroke-width="1.6" stroke-linecap="round"/>
+        <ellipse cx="52" cy="76" rx="20" ry="9" transform="rotate(-38 52 76)" fill="#889D7A" fill-opacity="0.72"/>
+        <ellipse cx="96" cy="40" rx="18" ry="8" transform="rotate(-22 96 40)" fill="#6F8463" fill-opacity="0.7"/>
+        <circle cx="34" cy="112" r="15" fill="#E8C3B9" stroke="#9B6B62" stroke-width="1.2"/>
+        <circle cx="34" cy="112" r="5" fill="#D8BC88"/>
+        <circle cx="76" cy="58" r="12" fill="#F3E3DC" stroke="#9B6B62" stroke-width="1.1"/>
+        <circle cx="76" cy="58" r="4" fill="#B58E52"/>
+      </svg>
+      <svg class="pointer-events-none absolute -bottom-3 -right-2 w-40 h-40 sm:w-52 sm:h-52 text-rose/65 opacity-80 -scale-x-100" viewBox="0 0 180 180" fill="none" aria-hidden="true">
+        <path d="M10 38C40 94 84 134 150 166" stroke="#9C7B47" stroke-width="1.6" stroke-linecap="round"/>
+        <ellipse cx="58" cy="108" rx="22" ry="9" transform="rotate(36 58 108)" fill="#889D7A" fill-opacity="0.72"/>
+        <circle cx="42" cy="72" r="14" fill="#E8C3B9" stroke="#9B6B62" stroke-width="1.2"/>
+        <circle cx="42" cy="72" r="4.5" fill="#D8BC88"/>
+        <circle cx="92" cy="134" r="13" fill="#F7E7E1" stroke="#9B6B62" stroke-width="1.1"/>
+        <circle cx="92" cy="134" r="4" fill="#B58E52"/>
+      </svg>
+      <div class="pointer-events-none absolute inset-y-16 left-1.5 w-[1px] bg-brass/40"></div>
+      <div class="pointer-events-none absolute top-28 left-0.5 w-2.5 h-2.5 rounded-full bg-brassLight border border-brass/80 shadow"></div>
+      <div class="pointer-events-none absolute bottom-28 left-0.5 w-2.5 h-2.5 rounded-full bg-brassLight border border-brass/80 shadow"></div>
+    </div>
+
+    <div id="door-medallion" role="button" tabindex="0" aria-label="Open Nikaah Invitation" class="door-center-piece cursor-pointer absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[320px] h-[320px] sm:w-[390px] sm:h-[390px] rounded-full bg-ivory/95 border-2 border-brass/80 shadow-[0_25px_70px_-15px_rgba(107,66,59,0.45)] flex flex-col items-center justify-center px-6 text-center z-20 hover:border-brass transition">
+      <div class="absolute inset-2 rounded-full border border-dashed border-brass/45 pointer-events-none"></div>
+      <div class="absolute inset-3.5 rounded-full border border-brass/30 pointer-events-none"></div>
+      <svg class="seal-spin absolute inset-4 w-[calc(100%-2rem)] h-[calc(100%-2rem)] text-brass/40 pointer-events-none" viewBox="0 0 200 200" fill="none">
+        <circle cx="100" cy="100" r="88" stroke="currentColor" stroke-width="0.75" stroke-dasharray="2 4"></circle>
+        <rect x="34" y="34" width="132" height="132" stroke="currentColor" stroke-width="1.3" transform="rotate(8 100 100)"></rect>
+        <rect x="34" y="34" width="132" height="132" stroke="currentColor" stroke-width="1.3" transform="rotate(53 100 100)"></rect>
+        <rect x="49" y="49" width="102" height="102" stroke="currentColor" stroke-width="0.8" opacity="0.6" transform="rotate(30.5 100 100)"></rect>
+        <rect x="49" y="49" width="102" height="102" stroke="currentColor" stroke-width="0.8" opacity="0.6" transform="rotate(75.5 100 100)"></rect>
+        <circle cx="100" cy="100" r="54" stroke="currentColor" stroke-width="0.85" stroke-dasharray="3 4" opacity="0.65"></circle>
+      </svg>
+
+      <p class="relative z-10 font-arabic text-xl sm:text-2xl text-rose mb-1" dir="rtl">بِسْمِ اللهِ الرَّحْمٰنِ الرَّحِيْمِ</p>
+      <p class="relative z-10 text-[9px] sm:text-[10px] uppercase tracking-[0.28em] text-brass mb-3">Nikaah Invitation</p>
+
+      <div class="relative z-10 w-24 h-24 sm:w-28 sm:h-28 flex items-center justify-center mb-3">
+        <svg class="absolute inset-0 w-full h-full drop-shadow-[0_12px_20px_rgba(58,28,23,0.35)]" viewBox="0 0 120 120" fill="none" aria-hidden="true">
+          <defs>
+            <radialGradient id="doorWaxBody2b" cx="34%" cy="28%" r="72%">
+              <stop offset="0%" stop-color="#C2887D"/>
+              <stop offset="48%" stop-color="#854E45"/>
+              <stop offset="86%" stop-color="#5B312A"/>
+              <stop offset="100%" stop-color="#43221D"/>
+            </radialGradient>
+          </defs>
+          <!-- Organic hand-pressed wax perimeter -->
+          <path d="M60 7 C68 6 73 12 81 12 C89 12 94 17 99 24 C104 31 112 35 113 44 C114 53 109 58 111 66 C113 74 111 83 104 89 C97 95 95 103 87 107 C79 111 72 108 64 112 C56 116 48 113 40 109 C32 105 26 107 20 100 C14 93 14 84 10 76 C6 68 8 59 7 50 C6 41 13 36 17 28 C21 20 26 14 35 12 C44 10 52 8 60 7 Z" fill="url(#doorWaxBody2b)"/>
+          <!-- Subtle raised wax lip -->
+          <circle cx="60" cy="60" r="41" stroke="#D9B2A6" stroke-opacity="0.32" stroke-width="1.3"/>
+          <!-- Debossed inner impression -->
+          <circle cx="60" cy="60" r="35" fill="#6E3E36" fill-opacity="0.32" stroke="#3B1D18" stroke-opacity="0.55" stroke-width="1.5"/>
+          <circle cx="60" cy="60" r="32.5" stroke="#E5C896" stroke-opacity="0.48" stroke-width="0.8" stroke-dasharray="2.5 3.2"/>
+          <!-- Specular top-left wax sheen -->
+          <path d="M33 34C41 25 53 21 66 21" stroke="#FFE9E0" stroke-opacity="0.38" stroke-width="2.4" stroke-linecap="round"/>
+        </svg>
+        <span id="door-monogram" class="relative z-10 font-serif text-xl sm:text-2xl font-semibold tracking-wider drop-shadow-[0_1px_1px_rgba(32,12,10,0.8)]" style="background: linear-gradient(135deg, #FFF6E3 0%, #DFC28E 55%, #B58E52 100%); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;">R&amp;A</span>
+      </div>
+
+      <p id="door-couple" class="relative z-10 font-script text-3xl sm:text-4xl text-roseDark mb-2">Ramsha &amp; Adam</p>
+    </div>
+  </div>
+
+  <!-- Main Invitation Content -->
+  <main class="relative z-20 max-w-4xl mx-auto px-4 sm:px-8 pt-10 pb-20 space-y-16">
+    <!-- Hero Arch Section -->
+    <section class="relative flex flex-col items-center pt-4">
+      <!-- Left swaying lantern -->
+      <div class="lantern-sway hidden sm:flex flex-col items-center absolute -top-4 left-2 md:left-6 z-20 pointer-events-none">
+        <div class="lantern-glow absolute top-4 w-20 h-20 rounded-full"></div>
+        <div class="w-[1px] h-14 bg-brass/60 mx-auto relative"></div>
+        <svg class="w-10 h-14 text-brass relative" viewBox="0 0 40 60" fill="none">
+          <path d="M20 4L14 12H26L20 4Z" fill="currentColor" opacity="0.8"></path>
+          <path d="M12 12H28L25 40H15L12 12Z" stroke="currentColor" stroke-width="1.5" fill="#F3E3DC" fill-opacity="0.65"></path>
+          <circle cx="20" cy="26" r="4.5" fill="#DFC28E"></circle>
+          <path d="M15 40L20 50L25 40" stroke="currentColor" stroke-width="1.4"></path>
+        </svg>
+      </div>
+
+      <!-- Right swaying lantern -->
+      <div class="lantern-sway-delay hidden sm:flex flex-col items-center absolute -top-4 right-2 md:right-6 z-20 pointer-events-none">
+        <div class="lantern-glow absolute top-4 w-20 h-20 rounded-full"></div>
+        <div class="w-[1px] h-14 bg-brass/60 mx-auto relative"></div>
+        <svg class="w-10 h-14 text-brass relative" viewBox="0 0 40 60" fill="none">
+          <path d="M20 4L14 12H26L20 4Z" fill="currentColor" opacity="0.8"></path>
+          <path d="M12 12H28L25 40H15L12 12Z" stroke="currentColor" stroke-width="1.5" fill="#F3E3DC" fill-opacity="0.65"></path>
+          <circle cx="20" cy="26" r="4.5" fill="#DFC28E"></circle>
+          <path d="M15 40L20 50L25 40" stroke="currentColor" stroke-width="1.4"></path>
+        </svg>
+      </div>
+
+      <div id="hero-arch-card" class="relative w-full max-w-2xl mughal-arch bg-ivory/95 border-2 border-brass/60 shadow-[0_26px_75px_-20px_rgba(107,66,59,0.3)] px-6 sm:px-12 pt-16 sm:pt-20 pb-12 sm:pb-14 text-center overflow-hidden transition-transform duration-300 ease-out">
+        <div class="pointer-events-none absolute inset-3 mughal-arch border border-brass/35"></div>
+        <div class="pointer-events-none absolute inset-4 mughal-arch border border-dashed border-brass/25"></div>
+        <svg class="pointer-events-none absolute top-2 left-1/2 -translate-x-1/2 w-[320px] sm:w-[440px] h-20 sm:h-24 opacity-95 z-10" viewBox="0 0 440 100" fill="none" aria-hidden="true">
+          <defs>
+            <linearGradient id="tiaraGold" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0%" stop-color="#9B6B62"/>
+              <stop offset="50%" stop-color="#D8BC88"/>
+              <stop offset="100%" stop-color="#9B6B62"/>
+            </linearGradient>
+            <radialGradient id="rosePetal" cx="35%" cy="30%" r="70%">
+              <stop offset="0%" stop-color="#FFF2EC"/>
+              <stop offset="60%" stop-color="#E4B3A8"/>
+              <stop offset="100%" stop-color="#9B6B62"/>
+            </radialGradient>
+          </defs>
+          <path d="M36 86C92 42 156 18 220 14C284 18 348 42 404 86" stroke="url(#tiaraGold)" stroke-width="1.6" stroke-linecap="round"/>
+          <path d="M74 68C124 38 172 24 220 22C268 24 316 38 366 68" stroke="#B58E52" stroke-width="0.9" stroke-dasharray="3 4"/>
+          <path d="M84 62C74 44 86 30 104 34C98 46 94 54 84 62Z" fill="#6F8463" fill-opacity="0.78"/>
+          <path d="M138 34C132 18 148 10 162 18C154 27 148 31 138 34Z" fill="#7D9371" fill-opacity="0.75"/>
+          <path d="M356 62C366 44 354 30 336 34C342 46 346 54 356 62Z" fill="#6F8463" fill-opacity="0.78"/>
+          <path d="M302 34C308 18 292 10 278 18C286 27 292 31 302 34Z" fill="#7D9371" fill-opacity="0.75"/>
+          <g transform="translate(220,19)">
+            <path d="M0 -18C7 -11 11 -3 0 6C-11 -3 -7 -11 0 -18Z" fill="url(#rosePetal)" stroke="#6B423B" stroke-width="0.8"/>
+            <path d="M15 -6C14 4 8 10 0 8C3 0 8 -5 15 -6Z" fill="url(#rosePetal)" stroke="#6B423B" stroke-width="0.8"/>
+            <path d="M-15 -6C-14 4 -8 10 0 8C-3 0 -8 -5 -15 -6Z" fill="url(#rosePetal)" stroke="#6B423B" stroke-width="0.8"/>
+            <path d="M10 10C4 14 -4 14 -10 10C-4 7 4 7 10 10Z" fill="#D8BC88" stroke="#8F5E55" stroke-width="0.7"/>
+            <circle cx="0" cy="0" r="3.2" fill="#B58E52"/>
+          </g>
+          <g transform="translate(168,26)">
+            <path d="M0 -11C6 -7 9 1 0 9C-9 1 -6 -7 0 -11Z" fill="url(#rosePetal)" stroke="#7B453D" stroke-width="0.75"/>
+            <circle cx="0" cy="0" r="2.6" fill="#D8BC88"/>
+          </g>
+          <g transform="translate(272,26)">
+            <path d="M0 -11C6 -7 9 1 0 9C-9 1 -6 -7 0 -11Z" fill="url(#rosePetal)" stroke="#7B453D" stroke-width="0.75"/>
+            <circle cx="0" cy="0" r="2.6" fill="#D8BC88"/>
+          </g>
+          <g transform="translate(118,46)">
+            <path d="M0 -9C5 -5 7 1 0 7C-7 1 -5 -5 0 -9Z" fill="url(#rosePetal)" stroke="#7B453D" stroke-width="0.7"/>
+            <circle cx="0" cy="0" r="2" fill="#B58E52"/>
+          </g>
+          <g transform="translate(322,46)">
+            <path d="M0 -9C5 -5 7 1 0 7C-7 1 -5 -5 0 -9Z" fill="url(#rosePetal)" stroke="#7B453D" stroke-width="0.7"/>
+            <circle cx="0" cy="0" r="2" fill="#B58E52"/>
+          </g>
+        </svg>
+        <svg class="pointer-events-none absolute -bottom-1 -left-1 w-40 h-40 opacity-90" viewBox="0 0 170 170" fill="none" aria-hidden="true">
+          <path d="M12 158C26 112 62 78 122 52" stroke="#A67E44" stroke-width="1.5" stroke-linecap="round"/>
+          <path d="M24 148C48 126 78 112 114 106" stroke="#C8A972" stroke-width="0.95" stroke-linecap="round"/>
+          <path d="M44 126C32 106 38 88 56 84C52 100 50 113 44 126Z" fill="#6F8463" fill-opacity="0.76"/>
+          <path d="M72 96C66 76 78 64 96 66C89 78 82 88 72 96Z" fill="#889D7A" fill-opacity="0.72"/>
+          <path d="M78 118C96 110 112 114 120 126C104 127 91 124 78 118Z" fill="#6F8463" fill-opacity="0.68"/>
+          <g transform="translate(36,132)">
+            <path d="M0 -14C9 -9 13 1 0 12C-13 1 -9 -9 0 -14Z" fill="#E8C3B9" stroke="#7B453D" stroke-width="0.9"/>
+            <path d="M-12 -2C-4 -10 4 -10 12 -2C6 6 -6 6 -12 -2Z" fill="#F7EAE4" stroke="#9B6B62" stroke-width="0.75"/>
+            <circle cx="0" cy="-1" r="3.2" fill="#B58E52"/>
+          </g>
+          <g transform="translate(88,82)">
+            <path d="M0 -9C6 -6 8 1 0 8C-8 1 -6 -6 0 -9Z" fill="#F3E3DC" stroke="#8F5E55" stroke-width="0.8"/>
+            <circle cx="0" cy="0" r="2.2" fill="#D8BC88"/>
+          </g>
+        </svg>
+        <svg class="pointer-events-none absolute -bottom-1 -right-1 w-40 h-40 opacity-90 -scale-x-100" viewBox="0 0 170 170" fill="none" aria-hidden="true">
+          <path d="M12 158C26 112 62 78 122 52" stroke="#A67E44" stroke-width="1.5" stroke-linecap="round"/>
+          <path d="M24 148C48 126 78 112 114 106" stroke="#C8A972" stroke-width="0.95" stroke-linecap="round"/>
+          <path d="M44 126C32 106 38 88 56 84C52 100 50 113 44 126Z" fill="#6F8463" fill-opacity="0.76"/>
+          <path d="M72 96C66 76 78 64 96 66C89 78 82 88 72 96Z" fill="#889D7A" fill-opacity="0.72"/>
+          <path d="M78 118C96 110 112 114 120 126C104 127 91 124 78 118Z" fill="#6F8463" fill-opacity="0.68"/>
+          <g transform="translate(36,132)">
+            <path d="M0 -14C9 -9 13 1 0 12C-13 1 -9 -9 0 -14Z" fill="#E8C3B9" stroke="#7B453D" stroke-width="0.9"/>
+            <path d="M-12 -2C-4 -10 4 -10 12 -2C6 6 -6 6 -12 -2Z" fill="#F7EAE4" stroke="#9B6B62" stroke-width="0.75"/>
+            <circle cx="0" cy="-1" r="3.2" fill="#B58E52"/>
+          </g>
+          <g transform="translate(88,82)">
+            <path d="M0 -9C6 -6 8 1 0 8C-8 1 -6 -6 0 -9Z" fill="#F3E3DC" stroke="#8F5E55" stroke-width="0.8"/>
+            <circle cx="0" cy="0" r="2.2" fill="#D8BC88"/>
+          </g>
+        </svg>
+        <div class="pointer-events-none absolute bottom-5 left-5 w-3 h-3 rotate-45 border border-brass/60 bg-brassLight/40"></div>
+        <div class="pointer-events-none absolute bottom-5 right-5 w-3 h-3 rotate-45 border border-brass/60 bg-brassLight/40"></div>
+
+        <p class="relative z-10 font-arabic text-2xl sm:text-3xl text-rose mb-2" dir="rtl">بِسْمِ اللهِ الرَّحْمٰنِ الرَّحِيْمِ</p>
+        <p class="relative z-10 text-[10px] sm:text-[11px] uppercase tracking-[0.28em] text-brass mb-8">With the blessings of both families</p>
+
+        <div class="relative z-10">
+          <svg class="name-rosette-spin pointer-events-none absolute left-1/2 top-1/2 w-[26rem] h-[26rem] sm:w-[34rem] sm:h-[34rem] text-brass/25" viewBox="0 0 220 220" fill="none" aria-hidden="true">
+            <circle cx="110" cy="110" r="102" stroke="currentColor" stroke-width="0.9" stroke-dasharray="3 5"></circle>
+            <rect x="40" y="40" width="140" height="140" stroke="currentColor" stroke-width="1.1" transform="rotate(0 110 110)"></rect>
+            <rect x="40" y="40" width="140" height="140" stroke="currentColor" stroke-width="1.1" transform="rotate(45 110 110)"></rect>
+            <circle cx="110" cy="110" r="74" stroke="currentColor" stroke-width="0.8" opacity="0.7"></circle>
+          </svg>
+
+          <div class="relative z-10 name-spotlight py-3 rounded-full">
+            <p class="relative z-10 text-[10px] uppercase tracking-[0.3em] text-brass font-medium mb-1">Bride</p>
+            <h1 id="hero-bride" class="relative z-10 script-cap text-5xl sm:text-7xl shimmer-brass">Ramsha Khan</h1>
+            <p id="hero-bride-parents" class="relative z-10 font-serif italic text-base sm:text-lg text-ink/80 mt-1 leading-relaxed">Daughter of Maqsood Alam Khan &amp; Qamrunnisa Khan</p>
+          </div>
+
+          <div class="relative z-10 flex items-center justify-center gap-4 my-4">
+            <span class="h-[1px] w-14 sm:w-20 bg-brass/40"></span>
+            <span class="font-serif italic text-2xl text-brass">&amp;</span>
+            <span class="h-[1px] w-14 sm:w-20 bg-brass/40"></span>
+          </div>
+
+          <div class="relative z-10 name-spotlight py-3 rounded-full">
+            <p class="relative z-10 text-[10px] uppercase tracking-[0.3em] text-brass font-medium mb-1">Groom</p>
+            <h2 id="hero-groom" class="relative z-10 script-cap text-5xl sm:text-7xl shimmer-brass">Adam Khan</h2>
+            <p id="hero-groom-parents" class="relative z-10 font-serif italic text-base sm:text-lg text-ink/80 mt-1 leading-relaxed">Son of Mobin Khan &amp; Sufia Khan</p>
+          </div>
+        </div>
+
+        <div class="relative z-10 w-24 h-[1px] bg-brass/40 mx-auto my-8"></div>
+
+        <p class="relative z-10 font-serif text-sm sm:text-base uppercase tracking-[0.28em] text-rose font-semibold">Nikaah Ceremony</p>
+        <p id="hero-date" class="relative z-10 font-serif text-2xl sm:text-3xl text-ink mt-1">Friday, 1 January 2027</p>
+        <p id="hero-hijri" class="relative z-10 text-[11px] uppercase tracking-[0.22em] text-brass mt-1">23 Rajab, 1448 Hijri</p>
+
+        <div class="relative z-10 flex flex-wrap items-center justify-center gap-3 mt-7">
+          <a href="#event-section" class="px-6 py-2.5 rounded-full bg-rose text-white text-[11px] uppercase tracking-[0.22em] font-medium shadow hover:bg-roseDark transition">
+            Event Details
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="fade-up flex flex-col items-center px-2">
+      <div id="royal-scroll" class="relative w-full max-w-xl select-none cursor-pointer">
+        <div class="relative z-20 flex items-center justify-center">
+          <div class="w-3.5 sm:w-5 h-8 sm:h-10 shrink-0 rounded-l-full bg-gradient-to-b from-[#F5E8DE] via-[#D8BC88] to-[#9B6B62] border border-brass/50 shadow-md"></div>
+          <div class="relative flex-1 h-7 sm:h-9 bg-gradient-to-b from-[#EED9D0] via-[#FBF6F0] to-[#E8C7BE] border-y border-brass/55 shadow-md flex items-center justify-between px-1 sm:px-4 overflow-visible">
+            <canvas class="scroll-floral-canvas pointer-events-none shrink-0 -ml-4 sm:-ml-7 -mt-3 sm:-mt-6 w-[74px] h-[55px] sm:w-[128px] sm:h-[96px] overflow-visible" data-variant="top-left" width="160" height="120"></canvas>
+            <div class="h-[1px] flex-1 mx-1 bg-brass/40"></div>
+            <canvas class="scroll-floral-canvas pointer-events-none shrink-0 -mr-4 sm:-mr-7 -mt-3 sm:-mt-6 w-[74px] h-[55px] sm:w-[128px] sm:h-[96px] overflow-visible" data-variant="top-right" width="160" height="120"></canvas>
+          </div>
+          <div class="w-3.5 sm:w-5 h-8 sm:h-10 shrink-0 rounded-r-full bg-gradient-to-b from-[#F5E8DE] via-[#D8BC88] to-[#9B6B62] border border-brass/50 shadow-md"></div>
+        </div>
+
+        <div id="royal-scroll-body" class="royal-scroll-body mx-auto w-full max-w-[calc(100%-1.75rem)] sm:max-w-[calc(100%-2.5rem)] bg-gradient-to-b from-[#FBF6F0] via-[#F7EAE4] to-[#FBF6F0] border-x border-brass/45 shadow-inner relative overflow-hidden">
+          <div class="pointer-events-none absolute inset-2 sm:inset-3 border border-brass/30 rounded-lg"></div>
+          <div class="pointer-events-none absolute top-3 left-3 sm:top-4 sm:left-4 w-2.5 h-2.5 sm:w-3 sm:h-3 border-t border-l border-brass/60"></div>
+          <div class="pointer-events-none absolute top-3 right-3 sm:top-4 sm:right-4 w-2.5 h-2.5 sm:w-3 sm:h-3 border-t border-r border-brass/60"></div>
+          <div class="pointer-events-none absolute bottom-3 left-3 sm:bottom-4 sm:left-4 w-2.5 h-2.5 sm:w-3 sm:h-3 border-b border-l border-brass/60"></div>
+          <div class="pointer-events-none absolute bottom-3 right-3 sm:bottom-4 sm:right-4 w-2.5 h-2.5 sm:w-3 sm:h-3 border-b border-r border-brass/60"></div>
+
+          <div class="relative z-10 min-h-0 overflow-hidden">
+            <div class="py-4 sm:py-8 px-2.5 sm:px-4 text-center">
+              <p class="text-[8px] sm:text-[10px] uppercase tracking-[0.18em] sm:tracking-[0.28em] text-brass mb-2.5 sm:mb-4">Counting Down to the Blessed Day</p>
+              <div class="grid grid-cols-4 gap-1 sm:gap-4 max-w-[260px] sm:max-w-md mx-auto">
+                <div class="rounded-lg sm:rounded-xl bg-white/90 border border-brass/35 py-1.5 sm:py-3 px-0.5 sm:px-1 shadow-sm">
+                  <div id="cd-days" class="font-serif text-lg sm:text-3xl text-rose font-semibold leading-tight">00</div>
+                  <div class="text-[7px] sm:text-[9px] uppercase tracking-[0.1em] sm:tracking-[0.2em] text-ink/70 mt-0.5">Days</div>
+                </div>
+                <div class="rounded-lg sm:rounded-xl bg-white/90 border border-brass/35 py-1.5 sm:py-3 px-0.5 sm:px-1 shadow-sm">
+                  <div id="cd-hours" class="font-serif text-lg sm:text-3xl text-rose font-semibold leading-tight">00</div>
+                  <div class="text-[7px] sm:text-[9px] uppercase tracking-[0.1em] sm:tracking-[0.2em] text-ink/70 mt-0.5">Hours</div>
+                </div>
+                <div class="rounded-lg sm:rounded-xl bg-white/90 border border-brass/35 py-1.5 sm:py-3 px-0.5 sm:px-1 shadow-sm">
+                  <div id="cd-mins" class="font-serif text-lg sm:text-3xl text-rose font-semibold leading-tight">00</div>
+                  <div class="text-[7px] sm:text-[9px] uppercase tracking-[0.1em] sm:tracking-[0.2em] text-ink/70 mt-0.5">Mins</div>
+                </div>
+                <div class="rounded-lg sm:rounded-xl bg-white/90 border border-brass/35 py-1.5 sm:py-3 px-0.5 sm:px-1 shadow-sm">
+                  <div id="cd-secs" class="font-serif text-lg sm:text-3xl text-rose font-semibold leading-tight">00</div>
+                  <div class="text-[7px] sm:text-[9px] uppercase tracking-[0.1em] sm:tracking-[0.2em] text-ink/70 mt-0.5">Secs</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <button id="scroll-toggle-btn" type="button" aria-expanded="false" aria-controls="royal-scroll-body" class="group relative z-20 w-full flex flex-col items-center cursor-pointer rounded-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-brass focus-visible:ring-offset-4 focus-visible:ring-offset-ivory">
+          <div class="relative w-full flex items-center justify-center">
+            <div class="w-3.5 sm:w-5 h-8 sm:h-10 shrink-0 rounded-l-full bg-gradient-to-b from-[#F5E8DE] via-[#D8BC88] to-[#9B6B62] border border-brass/50 shadow-md"></div>
+            <div class="relative flex-1 h-7 sm:h-9 bg-gradient-to-b from-[#E8C7BE] via-[#FBF6F0] to-[#EED9D0] border-y border-brass/55 shadow-md flex items-center justify-center px-1 sm:px-4 overflow-visible">
+              <canvas class="scroll-floral-canvas pointer-events-none shrink-0 -ml-4 sm:-ml-7 mt-0.5 sm:mt-1 mr-1 sm:mr-2 w-[70px] h-[48px] sm:w-[124px] sm:h-[84px] overflow-visible" data-variant="bot-left" width="160" height="110"></canvas>
+              <span id="scroll-toggle-label" class="text-[9px] sm:text-[11px] uppercase tracking-[0.16em] sm:tracking-[0.24em] text-roseDark font-medium whitespace-nowrap">Unveil Countdown</span>
+              <canvas class="scroll-floral-canvas pointer-events-none shrink-0 -mr-4 sm:-mr-7 mt-0.5 sm:mt-1 ml-1 sm:ml-2 w-[70px] h-[48px] sm:w-[124px] sm:h-[84px] overflow-visible" data-variant="bot-right" width="160" height="110"></canvas>
+            </div>
+            <div class="w-3.5 sm:w-5 h-8 sm:h-10 shrink-0 rounded-r-full bg-gradient-to-b from-[#F5E8DE] via-[#D8BC88] to-[#9B6B62] border border-brass/50 shadow-md"></div>
+          </div>
+          <div class="flex flex-col items-center -mt-0.5 transition-transform duration-300 group-hover:translate-y-1">
+            <div class="w-[2px] h-4 sm:h-5 bg-brass/70"></div>
+            <div class="relative w-6 h-6 sm:w-7 sm:h-7 rounded-full bg-[#F3E3DC] border border-brass/75 shadow flex items-center justify-center">
+              <svg class="w-3.5 h-3.5 sm:w-4 sm:h-4 text-roseDark transition-transform duration-300" id="scroll-chevron" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"></path>
+              </svg>
+            </div>
+          </div>
+        </button>
+      </div>
+    </section>
+
+    <section class="fade-up">
+      <div class="royal-banner-glow relative rounded-3xl text-ivory px-6 sm:px-12 py-14 text-center shadow-[0_22px_55px_-18px_rgba(86,51,45,0.55)] overflow-hidden border-2 border-brass/55">
+        <div class="pointer-events-none absolute inset-2.5 rounded-[1.25rem] border border-brassLight/35"></div>
+        <svg class="pointer-events-none absolute top-2 left-2 w-24 h-24 opacity-70" viewBox="0 0 110 110" fill="none" aria-hidden="true">
+          <path d="M8 82C22 48 48 24 84 10" stroke="#D8BC88" stroke-width="1.3" stroke-linecap="round"/>
+          <ellipse cx="38" cy="42" rx="14" ry="6" transform="rotate(-35 38 42)" fill="#9FB092" fill-opacity="0.65"/>
+          <circle cx="24" cy="60" r="9" fill="#E8C3B9" fill-opacity="0.85"/>
+          <circle cx="24" cy="60" r="3" fill="#DFC28E"/>
+        </svg>
+        <svg class="pointer-events-none absolute bottom-2 right-2 w-24 h-24 opacity-70 rotate-180" viewBox="0 0 110 110" fill="none" aria-hidden="true">
+          <path d="M8 82C22 48 48 24 84 10" stroke="#D8BC88" stroke-width="1.3" stroke-linecap="round"/>
+          <ellipse cx="38" cy="42" rx="14" ry="6" transform="rotate(-35 38 42)" fill="#9FB092" fill-opacity="0.65"/>
+          <circle cx="24" cy="60" r="9" fill="#E8C3B9" fill-opacity="0.85"/>
+          <circle cx="24" cy="60" r="3" fill="#DFC28E"/>
+        </svg>
+        <p class="relative z-10 text-[10px] uppercase tracking-[0.32em] text-brassLight mb-3">In His Name</p>
+        <h3 class="relative z-10 font-serif text-2xl sm:text-4xl font-normal leading-snug">A Promise Sealed in Faith</h3>
+        <p class="relative z-10 font-serif italic text-lg sm:text-xl text-ivory/85 mt-2">Two Hearts, One Sacred Journey</p>
+      </div>
+    </section>
+
+    <section class="fade-up flex justify-center">
+      <div class="relative w-full max-w-2xl surah-arch floral-wash bg-ivory/95 border border-brass/45 shadow-lg px-8 sm:px-14 pt-16 sm:pt-20 pb-12 text-center overflow-hidden">
+        <div class="pointer-events-none absolute inset-3 surah-arch border border-brass/25"></div>
+        <svg class="pointer-events-none absolute top-2 left-1/2 -translate-x-1/2 w-[280px] sm:w-[390px] h-16 sm:h-20 opacity-85 z-10" viewBox="0 0 440 100" fill="none" aria-hidden="true">
+          <path d="M40 84C94 42 156 18 220 14C284 18 346 42 400 84" stroke="#B58E52" stroke-width="1.4" stroke-linecap="round"/>
+          <path d="M78 66C126 38 172 24 220 22C268 24 314 38 362 66" stroke="#D8BC88" stroke-width="0.9" stroke-dasharray="3 4"/>
+          <ellipse cx="96" cy="52" rx="15" ry="6" transform="rotate(-34 96 52)" fill="#889D7A" fill-opacity="0.7"/>
+          <ellipse cx="344" cy="52" rx="15" ry="6" transform="rotate(34 344 52)" fill="#889D7A" fill-opacity="0.7"/>
+          <circle cx="220" cy="18" r="11.5" fill="#E8C3B9" stroke="#9B6B62" stroke-width="1.05"/>
+          <circle cx="220" cy="18" r="6.5" fill="#F7EAE4" stroke="#B58E52" stroke-width="0.8"/>
+          <circle cx="220" cy="18" r="2.8" fill="#B58E52"/>
+          <circle cx="174" cy="24" r="8.5" fill="#F3E3DC" stroke="#9B6B62" stroke-width="0.95"/>
+          <circle cx="266" cy="24" r="8.5" fill="#F3E3DC" stroke="#9B6B62" stroke-width="0.95"/>
+        </svg>
+        <p class="text-[10px] uppercase tracking-[0.28em] text-brass font-medium mb-4">Quranic Blessing</p>
+        <p id="verse-arabic" class="font-arabic text-xl sm:text-2xl md:text-[26px] text-rose leading-[2.05] max-w-md mx-auto mb-5" dir="rtl">وَمِنْ آيَاتِهِ أَنْ خَلَقَ لَكُم مِّنْ أَنفُسِكُمْ أَزْوَاجًا لِّتَسْكُنُوا إِلَيْهَا وَجَعَلَ بَيْنَكُم مَّوَدَّةً وَرَحْمَةً</p>
+        <p id="verse-translation" class="font-serif italic text-base sm:text-lg text-ink/85 max-w-lg mx-auto leading-relaxed">“And among His signs is that He created for you mates from among yourselves, that you may dwell in tranquility with them, and He has put love and mercy between your hearts.”</p>
+        <p id="verse-ref" class="text-[10px] uppercase tracking-[0.24em] text-brass mt-4">— Surah Ar-Rum (30:21)</p>
+      </div>
+    </section>
+
+    <section id="event-section" class="fade-up">
+      <div class="text-center mb-10">
+        <p class="text-[10px] uppercase tracking-[0.3em] text-brass">Join Us In Prayer</p>
+        <h3 class="font-serif text-3xl sm:text-4xl text-roseDark mt-1">Event Itinerary</h3>
+      </div>
+      <div id="events-container" class="flex justify-center"></div>
+    </section>
+
+    <footer id="peony-bloom-section" class="fade-up relative text-center pt-12 pb-14 border-t border-brass/25 overflow-hidden">
+      <div class="relative min-h-[20rem] sm:min-h-[24rem] flex flex-col items-center justify-center px-4">
+        <canvas id="peony-bloom-canvas" class="pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-72 h-72 sm:w-96 sm:h-96 opacity-50 z-0"></canvas>
+        <p id="footer-couple" class="relative z-10 script-cap text-5xl sm:text-6xl shimmer-brass footer-halo">Ramsha &amp; Adam</p>
+        <p class="relative z-10 font-serif italic text-base sm:text-lg text-ink/90 footer-halo max-w-md mx-auto mt-2 leading-relaxed">
+          “May Allah bless this beautiful beginning with endless love, happiness, understanding and barakah.”
+        </p>
+        <p id="footer-family" class="relative z-10 text-[10px] sm:text-xs uppercase tracking-[0.28em] text-roseDark footer-halo font-medium mt-6">With Love &amp; Sincere Du'as — Haji Abbas Ali Khan &amp; Family</p>
+      </div>
+    </footer>
+  </main>
+
+  <div id="toast-box" class="fixed top-6 left-1/2 -translate-x-1/2 z-[60] px-5 py-2.5 rounded-full bg-roseDark text-white text-xs tracking-wide shadow-xl transition-all duration-300 opacity-0 pointer-events-none">Address copied to clipboard</div>
+
+  <script>
+    const DEFAULT_DATA = {
+      bride: 'Ramsha Khan',
+      brideParents: 'Maqsood Alam Khan & Qamrunnisa Khan',
+      groom: 'Adam Khan',
+      groomParents: 'Mobin Khan & Sufia Khan',
+      dateText: 'Friday, 1 January 2027',
+      hijriText: '23 Rajab, 1448 Hijri',
+      countdownISO: '2027-01-01T19:00:00+05:30',
+      verseArabic: 'وَمِنْ آيَاتِهِ أَنْ خَلَقَ لَكُم مِّنْ أَنفُسِكُمْ أَزْوَاجًا لِّتَسْكُنُوا إِلَيْهَا وَجَعَلَ بَيْنَكُم مَّوَدَّةً وَرَحْمَةً',
+      verseTranslation: '“And among His signs is that He created for you mates from among yourselves, that you may dwell in tranquility with them, and He has put love and mercy between your hearts.”',
+      verseRef: '— Surah Ar-Rum (30:21)',
+      events: [{
+        title: 'Nikaah Ceremony',
+        date: 'Friday, 1 January 2027',
+        time: 'After Maghrib (7 PM Onwards)',
+        venue: 'Tupsakhre Lawns',
+        address: 'Ahilyadevi Holkar Rd, Mumbai Naka, Matoshree Nagar, Nashik, Maharashtra 422002',
+        mapUrl: 'https://maps.app.goo.gl/U5kMR98K8XT87mL68',
+        startISO: '20270101T133000Z',
+        endISO: '20270101T173000Z'
+      }]
+    };
+
+    const shortName = (full = '') => (full || '').trim().split(/\s+/)[0] || '';
+    const state = DEFAULT_DATA;
+    let toastTimer = null;
+
+    function showToast(msg) {
+      const box = document.getElementById('toast-box');
+      if (!box) return;
+      box.textContent = msg;
+      box.classList.remove('opacity-0', 'pointer-events-none');
+      box.classList.add('opacity-100');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        box.classList.add('opacity-0', 'pointer-events-none');
+        box.classList.remove('opacity-100');
+      }, 2400);
+    }
+
+    function renderAll() {
+      const bFirst = shortName(state.bride);
+      const gFirst = shortName(state.groom);
+      const setText = (id, val) => {
+        const el = document.getElementById(id);
+        if (el) el.textContent = val;
+      };
+      setText('door-monogram', `${bFirst[0] || 'R'}&${gFirst[0] || 'A'}`);
+      setText('door-couple', `${bFirst} & ${gFirst}`);
+      setText('hero-bride', state.bride);
+      setText('hero-bride-parents', `Daughter of ${state.brideParents}`);
+      setText('hero-groom', state.groom);
+      setText('hero-groom-parents', `Son of ${state.groomParents}`);
+      setText('hero-date', state.dateText);
+      setText('hero-hijri', state.hijriText);
+      setText('verse-arabic', state.verseArabic);
+      setText('verse-translation', state.verseTranslation);
+      setText('verse-ref', state.verseRef);
+      setText('footer-couple', `${bFirst} & ${gFirst}`);
+      setText('footer-family', `With Love & Sincere Du'as — Haji Abbas Ali Khan & Family`);
+      document.title = `Nikaah Invitation — ${bFirst} & ${gFirst}`;
+      renderEvents();
+    }
+
+    function renderEvents() {
+      const container = document.getElementById('events-container');
+      container.innerHTML = '';
+      (state.events || []).forEach((ev, idx) => {
+        const card = document.createElement('div');
+        card.className = 'w-full max-w-md mughal-arch floral-wash bg-ivory/95 border border-brass/50 shadow-lg px-7 pt-14 pb-10 text-center relative overflow-hidden';
+        card.innerHTML = `
+          <div class="pointer-events-none absolute inset-2.5 mughal-arch border border-brass/25"></div>
+          <svg class="pointer-events-none absolute top-2 left-1/2 -translate-x-1/2 w-[240px] sm:w-[300px] h-14 sm:h-16 opacity-90 z-10" viewBox="0 0 440 100" fill="none" aria-hidden="true">
+            <path d="M40 84C94 42 156 18 220 14C284 18 346 42 400 84" stroke="#B58E52" stroke-width="1.5" stroke-linecap="round"/>
+            <path d="M78 66C126 38 172 24 220 22C268 24 314 38 362 66" stroke="#D8BC88" stroke-width="0.9" stroke-dasharray="3 4"/>
+            <path d="M90 58C80 42 92 30 108 34C102 44 98 51 90 58Z" fill="#6F8463" fill-opacity="0.74"/>
+            <path d="M350 58C360 42 348 30 332 34C338 44 342 51 350 58Z" fill="#6F8463" fill-opacity="0.74"/>
+            <g transform="translate(220,18)">
+              <path d="M0 -15C6 -9 9 -2 0 6C-9 -2 -6 -9 0 -15Z" fill="#E8C3B9" stroke="#7B453D" stroke-width="0.8"/>
+              <circle cx="0" cy="0" r="2.8" fill="#B58E52"/>
+            </g>
+            <g transform="translate(172,25)">
+              <path d="M0 -10C5 -6 7 1 0 8C-7 1 -5 -6 0 -10Z" fill="#F3E3DC" stroke="#8F5E55" stroke-width="0.75"/>
+              <circle cx="0" cy="0" r="2.2" fill="#D8BC88"/>
+            </g>
+            <g transform="translate(268,25)">
+              <path d="M0 -10C5 -6 7 1 0 8C-7 1 -5 -6 0 -10Z" fill="#F3E3DC" stroke="#8F5E55" stroke-width="0.75"/>
+              <circle cx="0" cy="0" r="2.2" fill="#D8BC88"/>
+            </g>
+          </svg>
+          <svg class="pointer-events-none absolute -bottom-1 -left-1 w-28 h-28 opacity-85" viewBox="0 0 130 130" fill="none" aria-hidden="true">
+            <path d="M10 120C22 86 48 60 92 40" stroke="#A67E44" stroke-width="1.35" stroke-linecap="round"/>
+            <path d="M36 96C26 80 32 68 46 65C42 78 40 87 36 96Z" fill="#6F8463" fill-opacity="0.72"/>
+            <g transform="translate(28,102)">
+              <path d="M0 -11C7 -7 10 1 0 9C-10 1 -7 -7 0 -11Z" fill="#E8C3B9" stroke="#7B453D" stroke-width="0.8"/>
+              <circle cx="0" cy="0" r="2.5" fill="#B58E52"/>
+            </g>
+          </svg>
+          <svg class="pointer-events-none absolute -bottom-1 -right-1 w-28 h-28 opacity-85 -scale-x-100" viewBox="0 0 130 130" fill="none" aria-hidden="true">
+            <path d="M10 120C22 86 48 60 92 40" stroke="#A67E44" stroke-width="1.35" stroke-linecap="round"/>
+            <path d="M36 96C26 80 32 68 46 65C42 78 40 87 36 96Z" fill="#6F8463" fill-opacity="0.72"/>
+            <g transform="translate(28,102)">
+              <path d="M0 -11C7 -7 10 1 0 9C-10 1 -7 -7 0 -11Z" fill="#E8C3B9" stroke="#7B453D" stroke-width="0.8"/>
+              <circle cx="0" cy="0" r="2.5" fill="#B58E52"/>
+            </g>
+          </svg>
+          <p class="text-[10px] uppercase tracking-[0.28em] text-brass mb-2">Sacred Union</p>
+          <h4 class="font-serif text-3xl text-roseDark font-semibold mb-4">${ev.title}</h4>
+          <div class="space-y-1.5 text-sm text-ink/85 mb-6">
+            <p class="font-medium text-rose">${ev.date}</p>
+            <p>${ev.time}</p>
+            <p class="font-serif text-lg text-ink pt-2">${ev.venue}</p>
+            <p class="text-xs text-ink/70">${ev.address}</p>
+          </div>
+          <div class="flex flex-wrap items-center justify-center gap-2 relative z-10">
+            <a href="${ev.mapUrl}" target="_blank" rel="noopener" class="px-4 py-2 rounded-full bg-rose text-white text-[10px] uppercase tracking-[0.2em] hover:bg-roseDark transition">Google Maps</a>
+            <button type="button" data-copy="${ev.venue}, ${ev.address}" class="copy-addr-btn px-4 py-2 rounded-full border border-brass/60 text-roseDark text-[10px] uppercase tracking-[0.2em] hover:bg-blush/60 transition">Copy Address</button>
+            <button type="button" data-ics="${idx}" class="ics-btn px-4 py-2 rounded-full border border-brass/60 text-roseDark text-[10px] uppercase tracking-[0.2em] hover:bg-blush/60 transition">Add to Calendar</button>
+          </div>
+        `;
+        container.appendChild(card);
+      });
+
+      container.querySelectorAll('.copy-addr-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          navigator.clipboard?.writeText(btn.getAttribute('data-copy') || '').catch(() => {});
+          showToast('Address copied to clipboard');
+        });
+      });
+
+      container.querySelectorAll('.ics-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const ev = state.events[Number(btn.getAttribute('data-ics'))];
+          if (!ev) return;
+          const ics = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'BEGIN:VEVENT', `SUMMARY:${shortName(state.bride)} & ${shortName(state.groom)} — ${ev.title}`, `DTSTART:${ev.startISO}`, `DTEND:${ev.endISO}`, `LOCATION:${ev.venue}, ${ev.address}`, 'END:VEVENT', 'END:VCALENDAR'].join('\r\n');
+          const a = document.createElement('a');
+          a.href = URL.createObjectURL(new Blob([ics], { type: 'text/calendar;charset=utf-8' }));
+          a.download = 'nikaah-ceremony.ics';
+          a.click();
+          showToast('Calendar invite downloaded');
+        });
+      });
+    }
+
+    function updateCountdown() {
+      const target = new Date(state.countdownISO).getTime();
+      const diff = Math.max(0, (Number.isFinite(target) ? target : Date.now()) - Date.now());
+      document.getElementById('cd-days').textContent = String(Math.floor(diff / 86400000)).padStart(2, '0');
+      document.getElementById('cd-hours').textContent = String(Math.floor((diff / 3600000) % 24)).padStart(2, '0');
+      document.getElementById('cd-mins').textContent = String(Math.floor((diff / 60000) % 60)).padStart(2, '0');
+      document.getElementById('cd-secs').textContent = String(Math.floor((diff / 1000) % 60)).padStart(2, '0');
+    }
+
+    function initCanvas() {
+      const canvas = document.getElementById('petals-canvas');
+      const ctx = canvas.getContext('2d');
+      let w, h;
+      const particles = Array.from({ length: 30 }, () => ({
+        x: Math.random() * window.innerWidth,
+        y: Math.random() * window.innerHeight,
+        r: Math.random() * 4 + 2.5,
+        rot: Math.random() * Math.PI * 2,
+        vrot: (Math.random() - 0.5) * 0.018,
+        vy: Math.random() * 0.4 + 0.16,
+        vx: (Math.random() - 0.5) * 0.35,
+        isRose: Math.random() > 0.35,
+        alpha: Math.random() * 0.3 + 0.14
+      }));
+      function resize() { w = canvas.width = window.innerWidth; h = canvas.height = window.innerHeight; }
+      resize();
+      window.addEventListener('resize', resize);
+      (function draw() {
+        ctx.clearRect(0, 0, w, h);
+        particles.forEach(p => {
+          p.y += p.vy; p.x += p.vx + Math.sin(p.rot) * 0.18; p.rot += p.vrot;
+          if (p.y > h + 10) p.y = -10;
+          ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.rot);
+          ctx.beginPath(); ctx.ellipse(0, 0, p.r * 1.25, p.r * 0.72, 0, 0, Math.PI * 2);
+          ctx.fillStyle = p.isRose ? `rgba(214, 152, 142, ${p.alpha})` : `rgba(181, 142, 82, ${p.alpha})`;
+          ctx.fill(); ctx.restore();
+        });
+        requestAnimationFrame(draw);
+      })();
+    }
+
+    function drawScrollFlorals() {
+      const canvases = document.querySelectorAll('.scroll-floral-canvas');
+      function paintLeaf(ctx, x, y, len, wid, angle) {
+        ctx.save();
+        ctx.translate(x, y);
+        ctx.rotate(angle);
+        const g = ctx.createLinearGradient(0, 0, len, 0);
+        g.addColorStop(0, '#4B5E40');
+        g.addColorStop(0.55, '#7B906B');
+        g.addColorStop(1, '#CBD6BD');
+        ctx.beginPath();
+        ctx.moveTo(0, 0);
+        ctx.quadraticCurveTo(len * 0.5, -wid, len, 0);
+        ctx.quadraticCurveTo(len * 0.5, wid, 0, 0);
+        ctx.fillStyle = g;
+        ctx.fill();
+        ctx.strokeStyle = 'rgba(65, 84, 55, 0.55)';
+        ctx.lineWidth = 1;
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.moveTo(2, 0);
+        ctx.lineTo(len * 0.85, 0);
+        ctx.strokeStyle = 'rgba(237, 245, 228, 0.75)';
+        ctx.lineWidth = 0.9;
+        ctx.stroke();
+        ctx.restore();
+      }
+      function paintPeony(ctx, cx, cy, r) {
+        ctx.save();
+        ctx.translate(cx, cy);
+        ctx.shadowColor = 'rgba(58, 28, 23, 0.28)';
+        ctx.shadowBlur = 6;
+        ctx.shadowOffsetY = 3;
+        const rings = [
+          { count: 7, rx: r * 0.56, ry: r * 0.34, dist: r * 0.44, c0: '#FFF4F0', c1: '#DF9F92', c2: '#7B453D', rot: 0.2 },
+          { count: 6, rx: r * 0.42, ry: r * 0.27, dist: r * 0.26, c0: '#FDE6DE', c1: '#C87E73', c2: '#63342E', rot: 0.7 }
+        ];
+        rings.forEach(ring => {
+          for (let i = 0; i < ring.count; i++) {
+            const a = (i / ring.count) * Math.PI * 2 + ring.rot;
+            ctx.save();
+            ctx.rotate(a);
+            ctx.translate(ring.dist, 0);
+            const g = ctx.createRadialGradient(-ring.rx * 0.2, -ring.ry * 0.3, 1, 0, 0, ring.rx);
+            g.addColorStop(0, ring.c0);
+            g.addColorStop(0.65, ring.c1);
+            g.addColorStop(1, ring.c2);
+            ctx.beginPath();
+            ctx.ellipse(0, 0, ring.rx, ring.ry, 0, 0, Math.PI * 2);
+            ctx.fillStyle = g;
+            ctx.fill();
+            ctx.restore();
+          }
+        });
+        ctx.shadowBlur = 0;
+        const core = ctx.createRadialGradient(0, 0, 1, 0, 0, r * 0.28);
+        core.addColorStop(0, '#F7DFB0');
+        core.addColorStop(0.55, '#B58E52');
+        core.addColorStop(1, '#5D312B');
+        ctx.beginPath();
+        ctx.arc(0, 0, r * 0.26, 0, Math.PI * 2);
+        ctx.fillStyle = core;
+        ctx.fill();
+        ctx.restore();
+      }
+
+      canvases.forEach(c => {
+        const ctx = c.getContext('2d');
+        const w = c.width, h = c.height;
+        const variant = c.getAttribute('data-variant') || '';
+        ctx.clearRect(0, 0, w, h);
+        ctx.save();
+        if (variant.includes('right')) {
+          ctx.translate(w, 0);
+          ctx.scale(-1, 1);
+        }
+        if (variant.includes('body-b')) {
+          ctx.translate(0, h);
+          ctx.scale(1, -1);
+        }
+        ctx.beginPath();
+        ctx.moveTo(10, h * 0.78);
+        ctx.bezierCurveTo(w * 0.35, h * 0.55, w * 0.62, h * 0.32, w * 0.92, h * 0.72);
+        ctx.strokeStyle = '#9C7B47';
+        ctx.lineWidth = 3.2;
+        ctx.lineCap = 'round';
+        ctx.stroke();
+
+        paintLeaf(ctx, w * 0.24, h * 0.58, 34, 11, -0.75);
+        paintLeaf(ctx, w * 0.58, h * 0.42, 30, 10, -0.25);
+        paintLeaf(ctx, w * 0.74, h * 0.54, 26, 9, 0.75);
+        paintPeony(ctx, w * 0.44, h * 0.52, Math.min(w, h) * 0.27);
+        if (variant.startsWith('body-')) {
+          paintPeony(ctx, w * 0.72, h * 0.34, Math.min(w, h) * 0.17);
+        }
+        ctx.restore();
+      });
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      renderAll();
+      updateCountdown();
+      setInterval(updateCountdown, 1000);
+      initCanvas();
+      drawScrollFlorals();
+
+      const doorOverlay = document.getElementById('door-overlay');
+      const doorMedallion = document.getElementById('door-medallion');
+      const bgMusic = document.getElementById('bg-music');
+      const musicToggleBtn = document.getElementById('music-toggle-btn');
+      const musicToggleLabel = document.getElementById('music-toggle-label');
+      const musicWaves = document.getElementById('music-waves');
+      let doorsOpened = false;
+
+      function syncMusicUi() {
+        const playing = !!(bgMusic && !bgMusic.paused);
+        if (musicToggleLabel) musicToggleLabel.textContent = playing ? 'Mute' : 'Play';
+        if (musicWaves) musicWaves.style.opacity = playing ? '1' : '0.3';
+      }
+
+      if (bgMusic) {
+        bgMusic.volume = 0.65;
+        bgMusic.addEventListener('play', syncMusicUi);
+        bgMusic.addEventListener('pause', syncMusicUi);
+      }
+
+      musicToggleBtn?.addEventListener('click', () => {
+        if (!bgMusic) return;
+        if (bgMusic.paused) bgMusic.play().catch(() => {});
+        else bgMusic.pause();
+      });
+
+      function openDoors() {
+        if (doorsOpened || !doorOverlay) return;
+        doorsOpened = true;
+        doorOverlay.classList.add('doors-open');
+        if (bgMusic) {
+          bgMusic.play().catch(() => {});
+        }
+        if (musicToggleBtn) {
+          musicToggleBtn.classList.remove('hidden');
+          musicToggleBtn.classList.add('flex');
+        }
+        setTimeout(() => {
+          doorOverlay.style.display = 'none';
+        }, 1450);
+      }
+
+      if (doorMedallion) {
+        doorMedallion.addEventListener('click', openDoors);
+        doorMedallion.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            openDoors();
+          }
+        });
+      }
+
+      const scrollBody = document.getElementById('royal-scroll-body');
+      const scrollLabel = document.getElementById('scroll-toggle-label');
+      const scrollChevron = document.getElementById('scroll-chevron');
+      const scrollBtn = document.getElementById('scroll-toggle-btn');
+      document.getElementById('royal-scroll')?.addEventListener('click', () => {
+        const open = !scrollBody.classList.contains('open');
+        scrollBody.classList.toggle('open', open);
+        scrollBtn?.setAttribute('aria-expanded', String(open));
+        if (scrollLabel) scrollLabel.textContent = open ? 'Roll Up Countdown' : 'Unveil Countdown';
+        if (scrollChevron) scrollChevron.style.transform = open ? 'rotate(180deg)' : 'rotate(0deg)';
+      });
+
+      const fadeEls = document.querySelectorAll('.fade-up');
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) { entry.target.classList.add('visible'); observer.unobserve(entry.target); }
+        });
+      }, { threshold: 0.08 });
+      fadeEls.forEach(el => observer.observe(el));
+
+      const progressBar = document.getElementById('scroll-progress');
+      window.addEventListener('scroll', () => {
+        const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+        if (progressBar) {
+          progressBar.style.width = (docHeight > 0 ? Math.min(100, (window.scrollY / docHeight) * 100) : 0) + '%';
+        }
+      }, { passive: true });
+
+      const bloomSection = document.getElementById('peony-bloom-section');
+      const bloomCanvas = document.getElementById('peony-bloom-canvas');
+      if (bloomSection && bloomCanvas) {
+        const ctx = bloomCanvas.getContext('2d');
+        let size = 320, targetProgress = 0, currentProgress = 0;
+        const ease = t => t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+        function resizeBloom() {
+          const dpr = Math.min(window.devicePixelRatio || 1, 2);
+          size = Math.max(180, Math.round(bloomCanvas.getBoundingClientRect().width || 320));
+          bloomCanvas.width = size * dpr; bloomCanvas.height = size * dpr;
+          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        }
+        function updateTarget() {
+          const rect = bloomSection.getBoundingClientRect();
+          const vh = window.innerHeight || 800;
+          targetProgress = Math.max(0, Math.min(1, (vh * 0.75 - rect.top) / (vh * 0.55)));
+        }
+        function drawPetal(cx, cy, length, width, angle, openFactor, gradStops) {
+          ctx.save(); ctx.translate(cx, cy); ctx.rotate(angle);
+          const L = length * (0.58 + openFactor * 0.42);
+          const W = width * (0.74 + openFactor * 0.26);
+          const grad = ctx.createRadialGradient(0, -L * 0.25, W * 0.08, 0, -L * 0.55, L * 0.95);
+          grad.addColorStop(0, gradStops[0]);
+          grad.addColorStop(0.62, gradStops[1]);
+          grad.addColorStop(1, gradStops[2]);
+          ctx.beginPath();
+          ctx.moveTo(0, 0);
+          ctx.bezierCurveTo(-W * 1.05, -L * 0.34, -W * 0.96, -L * 0.84, -W * 0.18, -L * 0.96);
+          ctx.quadraticCurveTo(0, -L * 1.04, W * 0.18, -L * 0.96);
+          ctx.bezierCurveTo(W * 0.96, -L * 0.84, W * 1.05, -L * 0.34, 0, 0);
+          ctx.closePath();
+          ctx.fillStyle = grad;
+          ctx.fill();
+          ctx.restore();
+        }
+        function drawBloom(p) {
+          ctx.clearRect(0, 0, size, size);
+          const cx = size * 0.5, cy = size * 0.5, r = size * 0.38, e = ease(p);
+          [{ count: 8, len: r * 0.98, wid: r * 0.35, stops: ['#F7EAE4', '#E4B8AC', '#C88D80'], phase: 0, spin: 0.18 },
+           { count: 6, len: r * 0.72, wid: r * 0.28, stops: ['#FBF2EC', '#E3C2B7', '#C28578'], phase: 0.52, spin: -0.22 },
+           { count: 5, len: r * 0.45, wid: r * 0.19, stops: ['#FFF6F2', '#DFB0A3', '#B57B6E'], phase: 0.3, spin: 0.28 }].forEach(layer => {
+            for (let i = 0; i < layer.count; i++) {
+              drawPetal(cx, cy, layer.len, layer.wid, (i / layer.count) * Math.PI * 2 + layer.phase + e * layer.spin, e, layer.stops);
+            }
+          });
+          const coreGrad = ctx.createRadialGradient(cx, cy, r * 0.02, cx, cy, r * 0.14);
+          coreGrad.addColorStop(0, 'rgba(251, 246, 240, 0.9)');
+          coreGrad.addColorStop(0.65, 'rgba(216, 188, 136, 0.45)');
+          coreGrad.addColorStop(1, 'rgba(216, 188, 136, 0)');
+          ctx.beginPath(); ctx.arc(cx, cy, r * 0.14, 0, Math.PI * 2);
+          ctx.fillStyle = coreGrad; ctx.fill();
+        }
+        resizeBloom(); updateTarget();
+        window.addEventListener('resize', () => { resizeBloom(); updateTarget(); });
+        window.addEventListener('scroll', updateTarget, { passive: true });
+        (function tick() {
+          currentProgress += (targetProgress - currentProgress) * 0.08;
+          drawBloom(currentProgress);
+          requestAnimationFrame(tick);
+        })();
+      }
+    });
+  </script>
+</body>
+</html>
